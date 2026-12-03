@@ -1316,26 +1316,13 @@ function toggleExact(){
 
 function toggleScope(which){
   const other = which==='sentence'?'translation':'sentence';
-  if(searchScope[which] && !searchScope[other]){
-    // Currently showing only 'which' — clicking it again resets to both
-    searchScope[other] = true;
-  } else if(!searchScope[which] && searchScope[other]){
-    // Currently showing only 'other' — clicking 'which' switches to only 'which'
-    searchScope[other] = false;
-    searchScope[which] = true;
-  } else {
-    // Both are on — clicking 'which' means "keep only which, turn off other"
-    searchScope[other] = false;
-    searchScope[which] = true;
-  }
-  // Update UI for both buttons
-  for(const w of ['sentence','translation']){
-    const id = w==='sentence'?'s':'t';
-    const lbl = document.getElementById('scope-'+id);
-    const chk = document.getElementById('schk-'+id);
-    if(lbl){ lbl.classList.toggle('active', searchScope[w]); }
-    if(chk){ chk.style.color = searchScope[w]?'':'transparent'; }
-  }
+  if(searchScope[which] && !searchScope[other]) return; // 不能取消最後一個
+  searchScope[which] = !searchScope[which];
+  const id = which==='sentence'?'s':'t';
+  const lbl = document.getElementById('scope-'+id);
+  const chk = document.getElementById('schk-'+id);
+  if(lbl){ lbl.classList.toggle('active', searchScope[which]); }
+  if(chk){ chk.style.color = searchScope[which]?'':'transparent'; }
   applyFilters();
 }
 
